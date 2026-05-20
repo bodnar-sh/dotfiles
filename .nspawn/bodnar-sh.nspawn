@@ -1,0 +1,25 @@
+# bodnar-sh systemd-nspawn unit
+# Activate by copying to /etc/systemd/nspawn/bodnar-sh.nspawn, then:
+#   sudo machinectl start bodnar-sh
+#
+# Prereqs:
+#   - A root filesystem at /var/lib/machines/bodnar-sh (debootstrap or a tarball).
+#   - Workspace lives on the host at /workspaces/code/github.com/bodnar-sh.
+
+[Exec]
+Boot=off
+PrivateUsers=no
+Environment=HOME=/home/bodnar
+Environment=XDG_CONFIG_HOME=/home/bodnar/.config
+Environment=XDG_DATA_HOME=/home/bodnar/.local/share
+Environment=XDG_CACHE_HOME=/home/bodnar/.cache
+Environment=XDG_STATE_HOME=/home/bodnar/.local/state
+Environment=CARGO_HOME=/home/bodnar/.cargo
+Environment=MISE_DATA_DIR=/home/bodnar/.local/share/mise
+Environment=DOTSTATE_STORAGE=/home/bodnar/dotfiles
+
+[Files]
+Bind=/workspaces/code/github.com/bodnar-sh:/home/bodnar
+
+[Network]
+VirtualEthernet=yes

@@ -1,0 +1,17 @@
+{
+  "name": "bodnar-sh-dotfiles",
+  "version": "0.0.0",
+  "private": true,
+  "description": "dotstate-managed dotfiles + container orchestration for the bodnar-sh workspace.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Daniel Bodnar <daniel.bodnar@gmail.com>",
+  "scripts": {
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "hooks:install": "bun run @bodnar-sh/configs/git-hooks/install"
+  },
+  "devDependencies": {
+    "@bodnar-sh/configs": "github:bodnar-sh/configs"
+  }
+}

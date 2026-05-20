@@ -1,0 +1,39 @@
+{
+  "name": "bodnar-sh",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "USER_UID": "1000",
+      "USER_GID": "1000"
+    }
+  },
+  "workspaceFolder": "/workspaces/code/github.com/bodnar-sh",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/code/github.com/bodnar-sh,type=bind,consistency=cached",
+  "remoteUser": "bodnar",
+  "containerEnv": {
+    "HOME": "/workspaces/code/github.com/bodnar-sh",
+    "XDG_CONFIG_HOME": "/workspaces/code/github.com/bodnar-sh/.config",
+    "XDG_DATA_HOME": "/workspaces/code/github.com/bodnar-sh/.local/share",
+    "XDG_CACHE_HOME": "/workspaces/code/github.com/bodnar-sh/.cache",
+    "XDG_STATE_HOME": "/workspaces/code/github.com/bodnar-sh/.local/state",
+    "CARGO_HOME": "/workspaces/code/github.com/bodnar-sh/.cargo",
+    "MISE_DATA_DIR": "/workspaces/code/github.com/bodnar-sh/.local/share/mise",
+    "DOTSTATE_STORAGE": "/workspaces/code/github.com/bodnar-sh/dotfiles"
+  },
+  "postCreateCommand": "./dotfiles/setup.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "nu",
+        "terminal.integrated.profiles.linux": {
+          "nu": { "path": "/usr/local/bin/nu" }
+        }
+      },
+      "extensions": [
+        "TheNuProjectContributors.vscode-nushell-lang",
+        "oxc.oxc-vscode",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  }
+}
