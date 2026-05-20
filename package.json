@@ -5,7 +5,7 @@
   "description": "dotstate-managed dotfiles + container orchestration for the bodnar-sh workspace.",
   "type": "module",
   "license": "MIT",
-  "author": "Daniel Bodnar <daniel.bodnar@gmail.com>",
+  "author": "Daniel Bodnar",
   "scripts": {
     "lint": "oxlint",
     "format": "oxfmt",
